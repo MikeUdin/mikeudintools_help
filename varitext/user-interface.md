@@ -1,85 +1,38 @@
 # 🎛️ User Interface
 
-**VariText** is a Cinema 4D Object plug-in. You can find it in application menu **Plugins ( Extentions) > VariText**.
+Select a VariText object to see its controls in the Attribute Manager. It generates text splines that can be used with Cinema 4D spline workflows.
 
-<figure><img src="../.gitbook/assets/Screenshot 2023 07 04 at 11.05.23.png" alt=""><figcaption></figcaption></figure>
+## Object
 
-VariText v1.0 supports only variable fonts. You can use fonts already preinstalled with the plugin.
+* **Text** accepts multiple lines.
+* **Font** and **Font Style** select the font family and style. **Instance** selects a named variation; modifying an axis changes it to **Custom**.
+* **Font Axis** contains the available design axes and the synthetic Scale X and Scale Y controls. See [Fonts and Preferences](settings.md).
+* **Align** positions each line left, middle or right. **Height** controls text size.
+* **Horizontal Spacing**, **Vertical Spacing** and **Word Spacing** adjust character, line and word spacing respectively.
+* **Glyph Bounding Box** outputs glyph bounding boxes in place of outlines.
+* **Fix Intersections** attempts to resolve intersecting outline contours. For example, try it on a glyph whose overlapping contours produce an unwanted fill or extrusion. Compare both settings: results depend on the font and shape, and processing can take longer. It cannot guarantee a correction for every outline.
+* The standard spline controls, including Plane, Reverse and Intermediate Points, control the generated spline. See [Cinema 4D spline documentation](https://help.maxon.net/c4d/s26/en-us/Content/html/5420.html).
 
-{% hint style="warning" %}
-Some fonts are poorly designed and will have noticeable overlapping edges. VariText for Cinema 4D cannot improve these faults. Always use high quality fonts for best results.
-{% endhint %}
+<figure><img src="../.gitbook/assets/image (12).png" alt="" width="375"><figcaption><p>Object Tab</p></figcaption></figure>
 
-Go to tab **Info >** **About** button to find more information about plug-in registration and tutorials.
+<figure><img src="../.gitbook/assets/image (13).png" alt=""><figcaption><p>Fix Intersections option</p></figcaption></figure>
 
-### Usage
+## Falloff
 
-**VariText** creates in a Cinema 4D scene a new _Spline Generator_ object. To know how to use splines please take a look this [article](https://help.maxon.net/c4d/s26/en-us/Default.htm#html/5420.html?TocPath=Create%2520Menu%257CSpline%257C_____0).
+Use **Transform** / **Font Axes** to choose which axis's Field settings you are editing. Each axis has its own settings. **Enabled** enables its Field influence; when disabled, that axis uses its regular value. **Apply To** samples Fields per **Characters**, **Words** or **Lines**. **Pivot** positions the sampling point inside the chosen element; **Align Height** aligns sampling height to the line. **Fields** contains the Cinema 4D Field layers.
 
-### Options
+For an example, select a variable font with a weight axis. On Falloff select that axis, enable it, add a Linear Field, and move the Field across the text. Use **Options > Display > Sampling Center** to see the sampling points. Change Apply To to compare characters and words. **Color** sets the sampling-point display color; **Use Field Color** uses sampled Field colors for that display when available.
 
-#### Object tab
+[Check out this tutorial how to use Fields ](videotutorials.md)
 
-**Text.** Enter the text into the Text box. You can enter up to multiple lines of text — press Return to start a new line. The text appears in the viewport as a spline primitive when click outside the text box.
+## Options and Bake
 
-**Font.** Only OpenType and True Type variable fonts supported.
+**Display** chooses **None**, **Glyph Advance Width**, or **Sampling Center** as viewport aids. For Sampling Center, the selected axis determines which points are shown.
 
-**Font Style.** Each font have at least one style (italic, bold, black, regular) here you can choose one.
+Under **Bake to Spline**, set **Start** and **End**, then choose **Play Mode**: **Play**, **Loop**, or **Ping Pong**. **Loop** sets the repeat count for Loop and Ping Pong. Click **Bake** to sample the animation into a new spline with point-level animation (PLA). On success, the original generator is disabled. Progress appears in the status area; Escape requests cancellation. Check the result throughout the range before removing the source.
 
-**Font Axes.** A variable font axis refers to a specific attribute or characteristic that can be adjusted within a variable font. Variable fonts are a new font format that allows for dynamic variation in a range of attributes, such as weight, width, slant, and more. Each of these attributes corresponds to a specific axis.
+Changes in contour or point topology, including those caused by Fix Intersections, can affect a baked result. The implementation attempts to accommodate changing contours; compare the resulting spline with the original and simplify the animation or bake separate ranges if needed.
 
-**Align.** Set the text’s alignment to left-aligned, centered or right-aligned.
+## Info and About
 
-**Height.** The height of the letters.
-
-**Horizontal Spacing.** With these command you can insert space between the characters.
-
-**Vertical Spacing.** With these command you can insert space between the text lines.
-
-**Word Spacing.** With these command you can adjust space between words.
-
-**Plane.** These options define the direction in which the object will "point". Using these options it is easier - and faster - to rotate the object (without rotating the object coordinate system as well).
-
-**Reverse.** Enabling this option will reverse the point order of the spline. See more [here](https://help.maxon.net/c4d/s26/en-us/Content/html/5420.html).
-
-**Intermediate Points.** Here you can define how the spline is further subdivided with intermediate points. See more [here](https://help.maxon.net/c4d/s26/en-us/Default.htm#html/OSPLINETEXT-ID_OBJECTPROPERTIES.html#SPLINEOBJECT_INTERPOLATION).
-
-**Number**, **Angle** and **Maximum Length** works like [for standart Cinema 4D splines](https://help.maxon.net/c4d/s26/en-us/Default.htm#html/OSPLINETEXT-ID_OBJECTPROPERTIES.html#SPLINEOBJECT_ANGLE).
-
-#### Falloff tab
-
-With this options you can animate variation axes with Cinema 4D Fields functionality.
-
-**Font axes.** Select exis which you want to animate with Fields.
-
-**Enabled.** Enable fields for selected font axis.
-
-**Apply To.** Select text part which be affected by fields separetely.
-
-**Pivot.** Ajust position of fields sampling center. Usually it is a center of character, word or line of text.
-
-**Fields.** Fields user interface. You unfamiliar with **Fields Cinema 4D functionality** please [go here](https://help.maxon.net/c4d/s26/en-us/Default.htm#html/OEPLAIN-FALLOFF_GROUPFALLOFF.html#FIELDS).
-
-#### Options tab
-
-**Display.** These settings serve as visual aides for the depiction of various properties.
-
-**Bake to spline.** Create PLA animated spline object from VariText generator. After clicking Bake button a new spline object will be created.&#x20;
-
-_Start and End: Animation time range to bake._
-
-_Mode_. Define here what should happen at the end of the animation:
-
-* _Play_: The animation stops.
-* _Loop_: The animation will begin again.
-* _Ping-Pong_: The animation will run continually forwards and backwards.
-
-_Loop. Define loops count for animation modes Loop and Ping-Pong._
-
-#### Info tab
-
-**Fonts Licensing Info.** Here finds info about fonts included into VariText installation.
-
-**Log.** With this section user can trace VariText errors and send it to support team.
-
-**About** button open an additional dialog window with _Manage License_ button, this online help and feedback page.
+**Fonts Licensing Info** displays the notices supplied with bundled fonts. **About** opens a dialog showing the version and buttons for **Manage License...**, **Website**, **E-mail**, and **Help**. The resource does not expose the old Log or Feedback controls in this tab.

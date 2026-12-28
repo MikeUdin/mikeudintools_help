@@ -1,23 +1,17 @@
-# ⚙️ Settings
+# ⚙️ Fonts and Preferences
 
-<figure><img src="../.gitbook/assets/VariText Settings.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (9).png" alt="Cinema 4D Preferences"><figcaption></figcaption></figure>
 
-**Python Executable Location.** Here you can setup manualy path to Python executable file. Usually it can be done automatically by the plugin on first launch, but in some cases, when machine have various Python versions installations, user need to setup this settings.
+Open Cinema 4D Preferences and select **VariText**. The current C++ version scans bundled font files, optional system fonts and folders you specify.
 
-**Server Connection Port.** Port used to connect background server and plugin. Default value is 6888, but this port may be reserved by OS for some tasks, so it needs to be changed to another one.
+* **Include System Fonts** includes fonts found in system font locations. Default: on.
+* **Include Non-Variable Fonts** includes eligible ordinary fonts as well as variable fonts. Default: off.
+* **Custom Font Paths > Search Paths** supplies additional font folders. Add folders through the path control; the scanner accepts entries separated by a newline or semicolon. The default is empty.
+* **Refresh Fonts** rescans and refreshes descriptions of VariText objects in the active document. Use it after changing paths or inclusion settings.
+* **Log Font Scanner** records scan details; default: off. **Log Folder** selects where `font_scan.log` is written. Its default is the `plugins/Varitext` folder alongside the Cinema 4D preferences folder.
 
-**Stop Server.** With this button user can stop working a background server.
+In the object's **Object** tab, choose **Font**, then **Font Style**. **Instance** selects a named variation when the font supplies one. Editing an axis changes the selection to **Custom**. Variable fonts provide their own axes, such as weight or width. Ordinary fonts do not have those variable-font axes.
 
-{% hint style="warning" %}
-Stopping the server make sure that active document have no VariText objects! Otherwise the server will start again.
-{% endhint %}
+VariText also provides synthetic **Scale X** and **Scale Y** controls. They scale outlines independently of the font's own design axes; negative values can mirror the outlines. They are not substitutes for a font designer's width or weight variations.
 
-**Font Locations.** In this section user can install additional fonts to the plugin.\
-**Include System Fonts** checkbox let you add variable fonts already installed to the OS.\
-**User Fonts Path** let to user add to the list paths of directories containing fonts.
-
-{% hint style="success" %}
-Make sure that the actual version of the plugin supports only variable fonts!
-{% endhint %}
-
-**Refresh Font List** button update fonts in the VariText objects Font lists.
+If a font is missing, verify its folder or system installation, enable the relevant inclusion option, click **Refresh Fonts**, and recheck Font and Font Style. To investigate further, enable scanner logging and refresh again. Font files and their use remain subject to their own licenses; check the terms supplied with each font. Bundled font notices are available under the object's **Info > Fonts Licensing Info**.
