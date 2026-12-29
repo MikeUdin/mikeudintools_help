@@ -1,5 +1,16 @@
 # Version history
 
+### v2.0.0
+
+* Completely rewritten from Python to C++ with a new architecture for **Cinema 4D 2023–2027** (Windows x64 and macOS Universal 2: Apple Silicon & Intel).
+* Significantly faster UI and queue handling: cached table rendering without disk I/O during redraws, thread-safe background processing, and fixed natural sorting on numeric columns (`Size`, `Spent Time`).
+* Separate installers for Windows (`.exe`) and macOS (user-scoped `.pkg`).
+* Upgraded native license activation with AES-256 encrypted local storage (existing 1.x customers can use their existing license key and re-activate in v2.0.0).
+* Switched presets to a readable JSON format (`.json`) that preserves queued files and all settings, including Import and Export format selections.
+* User Script dialogs (`UserScriptDialog`) now open in a dedicated **Script Options...** window with full Python 3 compatibility.
+* Added **Collect Assets** and **Skip Missing Assets** options for Cinema 4D project export, plus improved USD and glTF output extension handling.
+* Removed the legacy built-in SVG importer in favor of Cinema 4D 2023+'s native SVG/Vector import.
+
 **1.0.7 - Feb 2, 2021**
 
 Version 1.0.7\

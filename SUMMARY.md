@@ -41,6 +41,7 @@
   * [Commanline mode](file-sequence-exporter/commanline-mode.md)
   * [Videotutorials](file-sequence-exporter/videotutorials.md)
 * [Batch Processor](batch-processor/README.md)
+  * [Installation and Activation](batch-processor/installation.md)
   * [Version history](batch-processor/version-history.md)
   * [Overview](batch-processor/overview.md)
   * [Videotutorials](batch-processor/videotutorials.md)

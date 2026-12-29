@@ -1,45 +1,75 @@
 # Overview
 
-To start working with the plugin, you have to add the processed files to the queue. This can be done using the **File menu** or panel buttons or by dragging and dropping files from _Windows Explorer_ or _MacOS Finder_.
+To start working with the plugin, add the files you want to process to the queue. This can be done using the **File** menu, the toolbar buttons, or by dragging and dropping files and folders directly from _Windows Explorer_ or _macOS Finder_ into the queue list.
 
-### File menu
+#### File menu
 
 ![](<../.gitbook/assets/image (6).png>)
 
-**Add Current Project** command queues the active document. If it is not saved, user will be prompted to save the document. **Add File** queues user-selected file. **Add Folder** command queues all files from the user selected folder **Add Files From Clipboard** command queues all files from user-copied list of full file paths. **Export Jobs as Txt** - export information from the queue as text to file. **Save Preset** command saves the plug-in settings to disk. **Load Preset** - loads the plugin settings from the preset file.
+* **Add Current Project** — queues the active document. If it has not been saved yet, you will be prompted to save it first.
+* **Add File** — queues a user-selected file.
+* **Add Folder** — queues all supported files from the selected folder (respecting _Include Sub-folders_ and _Filter by Import Format_).
+* **Add From Clipboard** — queues all existing file paths from a newline-separated list copied to the clipboard.
+* **Export Jobs as Txt** — exports the current jobs table to a tab-separated text file.
+* **Load Preset** — loads a saved `.json` preset file, restoring queued files and all import, export, script, and log settings.
+* **Save Preset** — saves the current queue and all plugin settings (including selected Import and Export formats) to a `.json` preset file.
 
-### Jobs menu
+{% hint style="info" %}
+Starting with v2.0.0, presets are saved in a readable `.json` format. Legacy `.pdata` preset files from v1.x are no longer supported.
+{% endhint %}
+
+#### Jobs menu
 
 ![](<../.gitbook/assets/image (7).png>)
 
-**Start Processing** - start jobs processing in the queue. Carried out only jobs with status _Ready_. **Stop Processing** - stops the jobs processing. **Delete** - removes selected jobs from queue. **Clear All** - clears the jobs queue. **Reset Job Status** - resets the status of the selected jobs to _Ready._
+* **Start Processing** — starts processing jobs in the queue. Only jobs with the _Ready_ status are processed.
+* **Stop Processing** — stops processing after the current step and leaves remaining jobs in _Ready_ status.
+* **Delete** — removes selected jobs from the queue (also available via the `Delete` key).
+* **Clear All** — clears the entire jobs queue.
+* **Reset Job Status** — resets the status of selected jobs back to _Ready_.
 
-### Help menu
+#### Select menu
 
-**About** - contains information about the plugin and current version. **Online Help** - opens the plugin's help page in a web browser. **Feedback** - from here you can send an email to the developer with the suggestions or bugreport. **Manage License** - license activation/deactivation.
+* **Select All** (`Ctrl+A` / `Cmd+A`) — selects all jobs in the queue.
+* **Deselect All** (`Ctrl+Shift+A` / `Cmd+Shift+A`) — clears the current selection.
+* **Invert Selection** (`Ctrl+I` / `Cmd+I`) — inverts the selection across all jobs.
 
-### Plugin window
+#### Help menu
 
-The button panel duplicates the functions of the plugin menu, providing them with faster access. The file queue window displays a complete list of processed jobs, as well as all the information necessary for this.
+* **About** — displays information about the plugin and the installed version.
+* **Online Help** — opens the plugin's online documentation in a web browser.
+* **Feedback** — lets you send suggestions or bug reports to the developer.
+* **Manage Licence** — opens the license activation and deactivation dialog.
 
-#### Import tab
+#### Plugin window
 
-**Include Sub-folders** - option to include the files of subfolders when importing with _Add Folder_ function. **Filter by Import Format** - an option restricting the type of imported files to the _Import Format_ field.\
-**Import Format** - select a file format that you need and click the **Settings** button to configure its import settings in _Cinema 4D_ preferences.
+The toolbar provides quick access to the most frequently used menu actions. The queue list displays all queued jobs across 8 columns (`Icon`, `Filename`, `Containing Folder`, `Size`, `Type`, `Output File`, `Spent Time`, and `Status`). You can click any column header to sort jobs, drag rows inside the list to reorder processing, or right-click a job to access the context menu: **Edit selected**, **Show in Finder/Explorer**, **Reset Status**, **Select Same Extension**, **Remove**, and **Remove All**.
 
-#### Export tab
+##### Import options tab
 
-**Save in Same Location** - exported files will be saved in the source folder.\
-**Replace Existing Files** - if files with the same name already exist in the destination directory, they will be overwritten.\
-**Stop on Error** - stop queue processing when an error occurs.\
-**Disable Export** - this option disables the file export and/or the user script will be applied without saving the changes.\
-**Apply User Script** - an option that activates user script execution specified in the _Script Path_ field.\
-**Stop On Script Error** - stop processing the queue when an error occurs on user script execution.\
-**Export Format** - select a file format that you need and by clicking the Settings button you can configure the export settings on _Cinema 4D preferences_ dialog.\
-**Output Folder** - distination path to save export results.
+* **Include Sub-folders** — include files inside subfolders when adding a directory with _Add Folder_ or drag-and-drop.
+* **Filter by Import Format** — restrict imported files to the extensions matching the selected _Import Format_ (for Illustrator, both `.ai` and `.eps` are matched).
+* **Import Format** — select the import format and click **Settings** to open its native import preferences in _Cinema 4D_.
 
-#### Log tab
+##### Export options tab
 
-**User Sript Log Only** - display only information that the user script displays when executing on a file in the queue.\
-**Clear Log When Reset** - clear the file processing log when the status is reset using the _Reset status_ button or from the menu _Jobs > Reset Jobs Status._\
-\_\_**Save to File** - save the log display tab contents to a text file.
+* **Save in Same Location** — exported files are saved next to each source file instead of in _Output Folder_.
+* **Disable Export** — skips saving the exported file (useful when running a User Script that modifies or merges scenes into the active document).
+* **Collect Assets** — available when exporting to **Cinema 4D** (`.c4d`) format; saves each project together with its referenced assets.
+* **Replace Existing Files** — if a file with the same name already exists in the destination directory, it will be overwritten (when disabled, unique filenames such as `name_1.ext` are generated automatically).
+* **Apply User Script** — enables executing the Python script specified in the _Script Path_ field on every processed document.
+* **Skip Missing Assets** — available when _Collect Assets_ is enabled; continues saving the project even if some referenced assets are missing.
+* **Stop On Error** — stops queue processing when a file load or export error occurs.
+* **Stop On Script Error** — stops queue processing if the user script raises an error.
+* **Export Format** — select the target export format and click **Settings** to open its native export preferences in _Cinema 4D_. Changing format options (such as USD `.usdz`/`.usda`/`.usdc` or glTF `.gltf`/`.glb`) automatically updates the output file preview.
+* **Output Folder** — destination path where exported files are saved.
+* **Script Path** — path to the `.py` user script:
+  * **`>`** — opens a quick menu listing all bundled scripts from `res/scripts/` as well as **Open User Scripts Folder**.
+  * **`Script Options...`** — enabled when the selected script defines a `UserScriptDialog`; opens the script's options window.
+  * **`...`** — browse for a custom `.py` script file on disk.
+
+##### Log tab
+
+* **User Script Log Only** — displays only the output printed by the user script for the selected jobs.
+* **Clear Log When Reset** — clears a job's processing log when its status is reset using the _Reset Status_ button or _Jobs > Reset Job Status_.
+* **Save to file** — saves the currently displayed log text to a `.txt` file.
